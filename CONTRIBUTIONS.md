@@ -115,7 +115,19 @@ The independent test set was not used in the individual model error analysis or 
 
 **Status:** Individual EDA and baseline error analysis completed. Extension of the analysis to the team's alternative and ensemble models remains pending.
 
----
+### Additional EDA Verification — December 3, 2026
+
+- Implemented outlier detection using the Interquartile Range (IQR) method.
+- Generated boxplots for age, duration, campaign and previous.
+- Identified 469 potential outliers for age, 2,963 for duration and 2,406 for campaign.
+- Identified the limitations of the IQR method for the zero-inflated variable previous.
+- Verified the special meaning of the value 999 in pdays.
+- Analyzed the distribution of pdays after excluding the special value.
+- Justified the decision to retain valid unusual observations.
+- Preserved the shared preprocessing pipeline and original dataset.
+- Updated the project README with the team's experimental results and current progress.
+
+**Evidence:** `EDA_and_Data_Quality.ipynb` and `README.md`.
 
 ## Module 2 - Data Cleaning and Preprocessing
 
