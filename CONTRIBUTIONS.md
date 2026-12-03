@@ -6,10 +6,114 @@
 
 | Team member | Module | Responsibility |
 |---|---|---|
-| Chaima | Module 1 | Exploratory Data Analysis and Data Quality |
+| Chaima Garoui | Module 1 | Exploratory Data Analysis and Data Quality |
 | Youssef Damak | Module 2 | Data Cleaning and Preprocessing |
 | Mariem Dridi | Module 3 | Baseline Models and Evaluation |
 | Adam Nasri | Module 4 | Alternative Models and Performance Comparison |
+
+---
+
+## Module 1 - Exploratory Data Analysis, Data Quality and Model Error Analysis
+
+**Author:** Chaima Garoui
+
+**Deliverables:** `EDA_and_Data_Quality.ipynb`, `Model_Comparison_and_Error_Analysis.ipynb`
+
+### Completed tasks — Exploratory Data Analysis and Data Quality
+
+- Exploration of the original Bank Marketing dataset containing 41,188 observations and 21 variables.
+- Identification of numerical and categorical features.
+- Analysis of missing values and implicit missing information represented by the "unknown" category.
+- Identification of 12 exact duplicate rows.
+- Analysis of target class imbalance.
+- Exploration of customer demographic, financial and campaign-related characteristics.
+- Analysis of subscription rates across age, occupation, education and other customer characteristics.
+- Identification of potential data leakage associated with the duration variable.
+- Identification of the special meaning of the pdays value 999.
+- Development of statistical visualizations and interpretation of observed patterns.
+- Application of 95% Wilson confidence intervals to assess the reliability of subscription rates across education levels.
+
+### Additional experiments — Week 3 Model Comparison and Error Analysis
+
+- Comparison of Dummy Classifier, default Logistic Regression and threshold-optimized Logistic Regression on the validation set.
+- Analysis of false positives and false negatives.
+- Business cost sensitivity and break-even analysis under different hypothetical misclassification costs.
+- Evaluation of model performance across age, occupation, education and marital status groups.
+- Calculation and visualization of 95% Wilson confidence intervals for subgroup recall.
+- Identification of subgroup performance disparities and statistical limitations.
+- Development of cumulative gains and lift curves.
+- Top-K customer targeting analysis under different marketing budget scenarios.
+- Interpretation of experimental results and business implications.
+- Full notebook execution and publication on GitHub.
+
+### Human decisions
+
+- Treat "unknown" values as implicit missing information rather than standard missing values.
+- Recommend excluding duration from predictive modeling to prevent data leakage.
+- Avoid relying exclusively on accuracy because of the imbalanced target distribution.
+- Use Wilson confidence intervals rather than interpreting subgroup percentages without considering sample sizes.
+- Use recall and false positive rates to investigate differences in model performance across customer groups.
+- Preserve the independent test set during exploratory model comparison.
+- Treat business misclassification costs as hypothetical scenarios rather than actual financial estimates.
+- Avoid interpreting observed demographic disparities as proof of discrimination or causal relationships.
+
+### AI governance contributions
+
+- AI-assisted development of exploratory analysis, visualization and statistical evaluation code.
+- Review and execution of AI-generated code in Google Colab.
+- Statistical verification of potentially misleading subscription rates in small demographic groups.
+- Verification of subgroup recall estimates using Wilson confidence intervals.
+- Documentation of methodological assumptions, experimental limitations and human decisions.
+
+### Main experimental results — Exploratory Data Analysis
+
+- Original dataset: 41,188 observations and 21 variables.
+- Target distribution: 88.73% non-subscribers and 11.27% subscribers.
+- No conventional missing values, but several categorical variables contain "unknown" values.
+- 12 exact duplicate observations identified.
+- Customers aged 65 and above showed a subscription rate of approximately 47.21%.
+- The illiterate education category showed a subscription rate of 22.22%, based on only 18 observations.
+- The corresponding 95% Wilson confidence interval was approximately [9.00%, 45.21%], demonstrating substantial statistical uncertainty.
+
+### Main experimental results — Model Error Analysis
+
+- Validation dataset: 8,235 customers, including 928 actual subscribers.
+- Default Logistic Regression: 91 false positives and 723 false negatives.
+- Threshold-optimized Logistic Regression: 480 false positives and 439 false negatives.
+- Recall improved from 22.09% to 52.69% after threshold optimization.
+- Business cost break-even between Dummy Classifier and default Logistic Regression: approximately €0.4439 per false negative.
+- Business cost break-even between default and optimized Logistic Regression: approximately €1.3697 per false negative, assuming a fixed false positive cost of €1.
+
+### Subgroup performance results
+
+- Customers aged 65 and above: recall of 90.16%, but a false positive rate of 75.38%.
+- Customers aged 35–44: recall of 42.98%.
+- Students: recall of 84.21%.
+- Blue-collar workers: recall of 25.83%.
+- Entrepreneurs: recall of 16.00%.
+- University degree holders: recall of 59.53%, compared with 32.63% for customers with basic.9y education.
+- Single customers: recall of 60.00%, compared with 47.98% for married customers.
+
+Confidence intervals were used to assess the uncertainty of these estimates. Groups with few or no actual subscribers were interpreted cautiously.
+
+### Business targeting results
+
+- Targeting the top 5% of customers captured 28.23% of observed subscribers, with a lift of 5.64.
+- Targeting the top 10% captured 46.88% of observed subscribers, with a lift of 4.68.
+- Targeting the top 20% captured 65.19% of observed subscribers, with a lift of 3.26.
+- The top 20% targeting strategy would reduce the number of contacts from 8,235 to 1,647 in the validation simulation.
+
+These results demonstrate the potential value of probability-based customer ranking for marketing resource allocation. They do not establish actual campaign profitability or causal impact.
+
+### Individual accountability
+
+Responsible for the implementation, verification, interpretation and documentation of exploratory data analysis, data quality assessment, statistical reliability analysis, model error analysis and business-oriented evaluation.
+
+AI-assisted code was reviewed, executed and interpreted by the contributor. Experimental results were checked against the dataset and shared baseline results.
+
+The independent test set was not used in the individual model error analysis or customer targeting experiments.
+
+**Status:** Individual EDA and baseline error analysis completed. Extension of the analysis to the team's alternative and ensemble models remains pending.
 
 ---
 
@@ -150,6 +254,46 @@ experimentally verified where applicable.
 No test data was used for model evaluation or threshold
 selection during Module 3 experiments.
 
+### Week 3 Update — Hyperparameter Tuning and Temporal Evaluation
+
+**Tasks completed:**
+
+- Implemented GridSearchCV for Logistic Regression under random and temporal evaluation protocols.
+- Evaluated 24 hyperparameter configurations using five-fold cross-validation for each protocol.
+- Used StratifiedKFold for random evaluation and TimeSeriesSplit for temporal evaluation.
+- Selected hyperparameters using Average Precision on training cross-validation folds.
+- Optimized decision thresholds independently on the validation sets.
+- Compared tuned and untuned Logistic Regression models using six evaluation metrics.
+- Generated confusion matrices, comparison tables and performance visualizations.
+- Verified consistency with the shared splitting functions.
+- Experimentally verified temporal cross-validation ordering.
+- Documented AI prompt refinement and human verification in PROMPT_LOG.md (Entry 8) and AI_AUDIT.md.
+- Preserved the held-out test sets throughout the tuning and validation experiments.
+
+**Main experimental results:**
+
+| Metric | Random — Tuned LR | Temporal — Tuned LR |
+|---|---:|---:|
+| Best C | 1.0 | 0.1 |
+| Mean CV Average Precision | 0.4499 | 0.0557 |
+| Validation Accuracy | 0.8880 | 0.3791 |
+| Validation Precision | 0.5031 | 0.1275 |
+| Validation Recall | 0.5269 | 0.7884 |
+| Validation F1-score | 0.5147 | 0.2195 |
+| Validation ROC-AUC | 0.8082 | 0.4841 |
+| Validation Average Precision | 0.4741 | 0.0985 |
+
+**Main conclusion:**
+
+Hyperparameter tuning provided negligible improvements over the untuned Logistic Regression models. Temporal performance remained substantially weaker than random-split performance, highlighting potential temporal generalization difficulties.
+
+**Files updated:**
+
+- `Baseline_Model.ipynb`
+- `PROMPT_LOG.md`
+- `AI_AUDIT.md`
+- `CONTRIBUTIONS.md`
+
 ---
 
 ## Module 4 - Alternative Models and Performance Comparison
@@ -239,147 +383,3 @@ final holdout testing, and documentation of Module 4.
 
 AI-assisted code drafts were reviewed, executed, and verified
 against the shared preprocessing assertions and baseline benchmarks.
-
----
-
-## Module 1 - Exploratory Data Analysis, Data Quality and Model Error Analysis
-
-**Author:** Chaima Garoui
-
-**Deliverables:** `EDA_and_Data_Quality.ipynb`, `Model_Comparison_and_Error_Analysis.ipynb`
-
-### Completed tasks — Exploratory Data Analysis and Data Quality
-
-- Exploration of the original Bank Marketing dataset containing 41,188 observations and 21 variables.
-- Identification of numerical and categorical features.
-- Analysis of missing values and implicit missing information represented by the "unknown" category.
-- Identification of 12 exact duplicate rows.
-- Analysis of target class imbalance.
-- Exploration of customer demographic, financial and campaign-related characteristics.
-- Analysis of subscription rates across age, occupation, education and other customer characteristics.
-- Identification of potential data leakage associated with the duration variable.
-- Identification of the special meaning of the pdays value 999.
-- Development of statistical visualizations and interpretation of observed patterns.
-- Application of 95% Wilson confidence intervals to assess the reliability of subscription rates across education levels.
-
-### Additional experiments — Week 3 Model Comparison and Error Analysis
-
-- Comparison of Dummy Classifier, default Logistic Regression and threshold-optimized Logistic Regression on the validation set.
-- Analysis of false positives and false negatives.
-- Business cost sensitivity and break-even analysis under different hypothetical misclassification costs.
-- Evaluation of model performance across age, occupation, education and marital status groups.
-- Calculation and visualization of 95% Wilson confidence intervals for subgroup recall.
-- Identification of subgroup performance disparities and statistical limitations.
-- Development of cumulative gains and lift curves.
-- Top-K customer targeting analysis under different marketing budget scenarios.
-- Interpretation of experimental results and business implications.
-- Full notebook execution and publication on GitHub.
-
-### Human decisions
-
-- Treat "unknown" values as implicit missing information rather than standard missing values.
-- Recommend excluding duration from predictive modeling to prevent data leakage.
-- Avoid relying exclusively on accuracy because of the imbalanced target distribution.
-- Use Wilson confidence intervals rather than interpreting subgroup percentages without considering sample sizes.
-- Use recall and false positive rates to investigate differences in model performance across customer groups.
-- Preserve the independent test set during exploratory model comparison.
-- Treat business misclassification costs as hypothetical scenarios rather than actual financial estimates.
-- Avoid interpreting observed demographic disparities as proof of discrimination or causal relationships.
-
-### AI governance contributions
-
-- AI-assisted development of exploratory analysis, visualization and statistical evaluation code.
-- Review and execution of AI-generated code in Google Colab.
-- Statistical verification of potentially misleading subscription rates in small demographic groups.
-- Verification of subgroup recall estimates using Wilson confidence intervals.
-- Documentation of methodological assumptions, experimental limitations and human decisions.
-
-### Main experimental results — Exploratory Data Analysis
-
-- Original dataset: 41,188 observations and 21 variables.
-- Target distribution: 88.73% non-subscribers and 11.27% subscribers.
-- No conventional missing values, but several categorical variables contain "unknown" values.
-- 12 exact duplicate observations identified.
-- Customers aged 65 and above showed a subscription rate of approximately 47.21%.
-- The illiterate education category showed a subscription rate of 22.22%, based on only 18 observations.
-- The corresponding 95% Wilson confidence interval was approximately [9.00%, 45.21%], demonstrating substantial statistical uncertainty.
-
-### Main experimental results — Model Error Analysis
-
-- Validation dataset: 8,235 customers, including 928 actual subscribers.
-- Default Logistic Regression: 91 false positives and 723 false negatives.
-- Threshold-optimized Logistic Regression: 480 false positives and 439 false negatives.
-- Recall improved from 22.09% to 52.69% after threshold optimization.
-- Business cost break-even between Dummy Classifier and default Logistic Regression: approximately €0.4439 per false negative.
-- Business cost break-even between default and optimized Logistic Regression: approximately €1.3697 per false negative, assuming a fixed false positive cost of €1.
-
-### Subgroup performance results
-
-- Customers aged 65 and above: recall of 90.16%, but a false positive rate of 75.38%.
-- Customers aged 35–44: recall of 42.98%.
-- Students: recall of 84.21%.
-- Blue-collar workers: recall of 25.83%.
-- Entrepreneurs: recall of 16.00%.
-- University degree holders: recall of 59.53%, compared with 32.63% for customers with basic.9y education.
-- Single customers: recall of 60.00%, compared with 47.98% for married customers.
-
-Confidence intervals were used to assess the uncertainty of these estimates. Groups with few or no actual subscribers were interpreted cautiously.
-
-### Business targeting results
-
-- Targeting the top 5% of customers captured 28.23% of observed subscribers, with a lift of 5.64.
-- Targeting the top 10% captured 46.88% of observed subscribers, with a lift of 4.68.
-- Targeting the top 20% captured 65.19% of observed subscribers, with a lift of 3.26.
-- The top 20% targeting strategy would reduce the number of contacts from 8,235 to 1,647 in the validation simulation.
-
-These results demonstrate the potential value of probability-based customer ranking for marketing resource allocation. They do not establish actual campaign profitability or causal impact.
-
-### Individual accountability
-
-Responsible for the implementation, verification, interpretation and documentation of exploratory data analysis, data quality assessment, statistical reliability analysis, model error analysis and business-oriented evaluation.
-
-AI-assisted code was reviewed, executed and interpreted by the contributor. Experimental results were checked against the dataset and shared baseline results.
-
-The independent test set was not used in the individual model error analysis or customer targeting experiments.
-
-**Status:** Individual EDA and baseline error analysis completed. Extension of the analysis to the team's alternative and ensemble models remains pending.
-
-### Week 3 Update — Hyperparameter Tuning and Temporal Evaluation
-
-**Tasks completed:**
-
-- Implemented GridSearchCV for Logistic Regression under random and temporal evaluation protocols.
-- Evaluated 24 hyperparameter configurations using five-fold cross-validation for each protocol.
-- Used StratifiedKFold for random evaluation and TimeSeriesSplit for temporal evaluation.
-- Selected hyperparameters using Average Precision on training cross-validation folds.
-- Optimized decision thresholds independently on the validation sets.
-- Compared tuned and untuned Logistic Regression models using six evaluation metrics.
-- Generated confusion matrices, comparison tables and performance visualizations.
-- Verified consistency with the shared splitting functions.
-- Experimentally verified temporal cross-validation ordering.
-- Documented AI prompt refinement and human verification in PROMPT_LOG.md (Entry 8) and AI_AUDIT.md.
-- Preserved the held-out test sets throughout the tuning and validation experiments.
-
-**Main experimental results:**
-
-| Metric | Random — Tuned LR | Temporal — Tuned LR |
-|---|---:|---:|
-| Best C | 1.0 | 0.1 |
-| Mean CV Average Precision | 0.4499 | 0.0557 |
-| Validation Accuracy | 0.8880 | 0.3791 |
-| Validation Precision | 0.5031 | 0.1275 |
-| Validation Recall | 0.5269 | 0.7884 |
-| Validation F1-score | 0.5147 | 0.2195 |
-| Validation ROC-AUC | 0.8082 | 0.4841 |
-| Validation Average Precision | 0.4741 | 0.0985 |
-
-**Main conclusion:**
-
-Hyperparameter tuning provided negligible improvements over the untuned Logistic Regression models. Temporal performance remained substantially weaker than random-split performance, highlighting potential temporal generalization difficulties.
-
-**Files updated:**
-
-- `Baseline_Model.ipynb`
-- `PROMPT_LOG.md`
-- `AI_AUDIT.md`
-- `CONTRIBUTIONS.md`
