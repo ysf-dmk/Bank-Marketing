@@ -119,7 +119,7 @@ The latest documented ensemble experiments identify Stacking as the selected mod
 |---|---:|
 | Average Precision | 0.5038 |
 
-The final model comparison and holdout results are documented in `Alternative_Models_Comparison.ipynb` and `AI_AUDIT.md`.
+The final model comparison and holdout results are documented in `Alternative_Models_Comparison.ipynb` and `ai-governance/AI_AUDIT.md`.
 
 ## 5. Error Analysis and Business Evaluation
 
@@ -199,8 +199,8 @@ This experiment highlights the limitations of relying exclusively on random data
 | `bank_clean.csv` | Cleaned dataset |
 | `requirements.txt` | Python dependencies |
 | `CONTRIBUTIONS.md` | Individual contributions |
-| `PROMPT_LOG.md` | AI-assisted interactions |
-| `AI_AUDIT.md` | AI limitations, corrections and experimental verification |
+| `ai-governance/PROMPT_LOG.md` | AI-assisted interactions |
+| `ai-governance/AI_AUDIT.md` | AI limitations, corrections and experimental verification |
 
 ## 8. Reproducibility
 
@@ -235,12 +235,11 @@ AI-assisted outputs were reviewed and experimentally verified where applicable.
 
 The project documents AI interactions, methodological limitations, corrections and individual responsibilities in:
 
-- `PROMPT_LOG.md`
-- `AI_AUDIT.md`
+- `ai-governance/PROMPT_LOG.md`
+- `ai-governance/AI_AUDIT.md`
 - `CONTRIBUTIONS.md`
 
-Final governance documentation and repository organization remain subject to review.
-
+The AI governance files are organized in the `ai-governance/` directory, following the project submission requirements. Final verification of the documented AI interactions remains pending.
 ## 10. Limitations
 
 - Imbalanced target distribution.
