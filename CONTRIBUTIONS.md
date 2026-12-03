@@ -128,6 +128,16 @@ The independent test set was not used in the individual model error analysis or 
 - Updated the project README with the team's experimental results and current progress.
 
 **Evidence:** `EDA_and_Data_Quality.ipynb` and `README.md`.
+### Reproducibility Verification — December 3, 2026
+
+Both notebooks were reopened directly from the shared GitHub repository and executed in Google Colab:
+
+- `EDA_and_Data_Quality.ipynb`
+- `Model_Comparison_and_Error_Analysis.ipynb`
+
+Both notebooks completed execution without errors.
+
+This confirms their reproducibility in the Google Colab environment. Full project reproducibility using `requirements.txt` remains to be verified.
 
 ## Module 2 - Data Cleaning and Preprocessing
 
