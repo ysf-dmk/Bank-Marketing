@@ -315,7 +315,48 @@ Hyperparameter tuning provided negligible improvements over the untuned Logistic
 - `PROMPT_LOG.md`
 - `AI_AUDIT.md`
 - `CONTRIBUTIONS.md`
+### Final Scientific Audit and Reproducibility
 
+**Additional contributions:**
+
+- Conducted a generalization analysis by comparing training
+  and validation ROC-AUC and Average Precision under both
+  random and temporal evaluation protocols.
+
+- Estimated 95% bootstrap confidence intervals using 2,000
+  validation resamples for each evaluation protocol.
+
+- Discussed statistical uncertainty, independence assumptions,
+  temporal dependencies and class-prior shift.
+
+- Replaced manually entered experimental metrics with
+  programmatically generated comparison tables.
+
+- Verified that the updated comparison tables reproduce
+  the original experimental results.
+
+**Key scientific findings:**
+
+- Random evaluation shows no clear evidence of overfitting,
+  with training and validation ROC-AUC values of 0.7908
+  and 0.8082, respectively.
+
+- Temporal evaluation reveals a substantial ROC-AUC
+  generalization gap of 0.1317.
+
+- Random validation ROC-AUC: 0.8082
+  (95% CI: [0.7908, 0.8252]).
+
+- Temporal validation ROC-AUC: 0.4841
+  (95% CI: [0.4683, 0.5001]).
+
+- Temporal performance deterioration cannot be attributed
+  exclusively to overfitting.
+
+- All additional analyses were restricted to training
+  and validation data, preserving the final test set.
+
+**File updated:** `Baseline_Model.ipynb`
 ---
 
 ## Module 4 - Alternative Models and Performance Comparison
