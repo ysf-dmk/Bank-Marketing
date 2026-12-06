@@ -549,6 +549,7 @@ Generic interpretability blocks assume the winning model is always a single tree
 Enforcing pipeline encapsulation inside cross-validation, post-hoc probability calibration, SHAP explainer routing, and shared chronological splitting (`src.data_prep.time_split()`) eliminated leakage and runtime failures while establishing `Stacking (4 Tuned Models)` as the top-performing model across both `X_val` and `X_test`.
 
 **Evidence:** `Alternative_Models_Comparison.ipynb`, `src/data_prep.py`
+
 ---
 
 ## Author: Chaima Garoui
@@ -609,7 +610,24 @@ Actual validation results:
 | Unknown occupation | 5 | 100.00% | 56.55%–100.00% | 43.45 pp |
 | Student | 57 | 84.21% | 72.64%–91.46% | 18.83 pp |
 | Admin. | 299 | 60.54% | 54.89%–65.91% | 11.01 pp |
-| Blue-collar | 120 | 25.83% | 18.84%–34.33% | 15.
+| Blue-collar | 120 | 25.83% | 18.84%–34.33% | 15.49 pp |
+| Entrepreneur | 25 | 16.00% | 6.40%–34.65% | 28.25 pp |
+
+The Wilson confidence intervals show that high apparent recall on small groups (such as unknown occupation with 5 actual subscribers) carries wide uncertainty, whereas larger groups such as administrative staff (299 actual subscribers) have narrower intervals.
+
+### 6. Remaining limitations
+
+- Wilson confidence intervals quantify estimation uncertainty around recall on the validation set; they do not constitute formal hypothesis or fairness tests.
+- Subgroup metrics were evaluated on the Logistic Regression baseline rather than the final ensemble model.
+- Subgroups with zero actual subscribers have undefined recall and are excluded from recall plots rather than set to zero.
+
+**Status:** Statistical uncertainty quantified and verified on validation subgroup results.
+
+### Overall conclusion (Module 1 — Week 3)
+
+Point estimates of subgroup recall can be misleading when subgroup counts are small. Adding 95% Wilson confidence intervals and retaining actual subscriber counts makes subgroup error analysis more reliable and prevents overinterpreting small-sample extremes.
+
+**Evidence:** Model_Comparison_and_Error_Analysis.ipynb
 
 ---
 
@@ -700,7 +718,7 @@ An additional experiment compared StratifiedKFold and TimeSeriesSplit on the tem
 For each fold, the maximum training position was compared with the minimum validation position.
 
 | Cross-validation strategy | Folds respecting temporal row order |
-|---|---|
+|---|---|---|
 | StratifiedKFold | 0/5 |
 | TimeSeriesSplit | 5/5 |
 
@@ -721,4 +739,3 @@ However, AI-generated code was not accepted automatically. Recommendations were 
 The final experiments demonstrated that hyperparameter tuning produced negligible improvements and did not resolve the weak temporal generalization performance.
 
 No unsupported numerical results, confirmed leakage claims or unverified causal explanations were introduced.
-
