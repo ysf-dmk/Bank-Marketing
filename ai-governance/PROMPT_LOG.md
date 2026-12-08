@@ -34,7 +34,7 @@ After the steps, give me assertions to run (row counts, no duplicates, no split 
 
 **Follow-up prompt (sent after I ran the draft; verbatim):**
 Follow-up on src/data_prep.py (Module 2, UCI Bank Marketing). I reviewed your draft and ran it. Findings:
-1. Dedup runs before duration is dropped, so 2,009 rows are identical on all remaining features (481 test rows match a train row). DECISION: keep them, only exact duplicates are removed. Add a comment in clean() stating this and the cost (slightly optimistic test scores).
+1. Dedup runs before duration is dropped, so 2,009 rows are identical on all remaining features (504 test rows match a train row). DECISION: keep them, only exact duplicates are removed. Add a comment in clean() stating this and the cost (slightly optimistic test scores).
 2. The notebook Cleaning_Preprocessing.ipynb uses pdays_clean and drops pdays, but data_prep.py keeps pdays. DECISION: the column is named pdays everywhere.
 
 Do exactly this and nothing else:
@@ -51,14 +51,14 @@ Show me a diff of every change, tell me anything you are unsure of instead of gu
 
 ### Prompt iteration and human review
 - Initial prompt: asked for a constrained draft of src/data_prep.py (4 functions, leakage rules, assumptions, checks, oral questions).
-- What the AI got right: [e.g. duration dropped, nothing fitted before the split, unfitted preprocessor, stratified split].
+- What the AI got right: duration dropped, nothing fitted before the split, preprocessor returned unfitted, stratified 60/20/20 split with random_state=42, "unknown" kept as a category.
 - What I found when I ran it: [dedup before dropping duration -> 2,009 near-duplicates; pdays vs pdays_clean mismatch between the module and the notebook].
 - My decisions: kept the near-duplicates (no customer id, can't tell if they are the same customer); name the column pdays everywhere.
 - Follow-up prompt: gave those decisions and asked for the notebook to call the shared module, plus an assertions cell. I read the diff and ran the assertions myself.
 - Not verified: effect of the near-duplicates on scores.
 
 ### Conclusion
-[1-2 sentences: what the guardrails improved, what still needed human checking.]
+The constraints (nothing fitted before the split, unfitted preprocessor, test set untouched) kept the draft leak-free from the start. Two problems were still only found by running it and checking the data myself: the near-duplicates left after dropping duration, and the pdays column mismatch between the module and the notebook.
 
 **Related audit:** AI_AUDIT.md - Audit 3 and Audit 4.
 
@@ -311,7 +311,7 @@ Human review of SHAP estimator compatibility and strict enforcement of validatio
 
 **AI tool:** Claude Code
 
-**Status:** Executed by the assistant on the real data; author review pending.
+**Status:** Executed on the real data and reviewed by the author.
 
 ### Prompt 1 (verbatim): add time_split() and first checks
 
@@ -359,15 +359,15 @@ Then answer separately: A. one sentence on each design choice; B. every assumpti
 - Measured on the data: positive share 4.81% train, 11.07% validation, 30.83% test. Validation rows outside the train range: 99.76% for euribor3m, 63.97% for each of the other four columns; 8,215 of 8,235 validation rows are outside on at least one column. For four of the five columns the validation maximum equals the train minimum (validation lies entirely below train).
 
 ### Human review
-- What the AI got right: [your review]
-- What I found when I ran it: [your review]
-- My decisions: [your review]
+- What the AI got right: time_split() slices by row position without shuffling and raises if the index is not increasing; the assertions and the inline-split check pass on the real data (24,705 / 8,235 / 8,236); the drift diagnostics use train and validation only, never test.
+- What I found when I ran it: the chronological blocks have very different class shares (4.81% / 11.07% / 30.83%), and 8,215 of 8,235 validation rows are outside the train range on at least one macro column. A random split hides this drift.
+- My decisions: time_split() is a diagnostic next to the random split, not a replacement; split(), build_preprocessor() and random_state stay unchanged; no model is tuned on the chronological test block; teammates use the shared time_split() so all results are comparable.
 - Not verified: that row order equals time order (no date column; the month-run and euribor3m trend checks were suggested but not run); that `int(0.8*n)` equals `int(0.6*n)+int(0.2*n)` for any n other than 41,176.
 
 ### Conclusion
-[1-2 sentences: what the guardrails improved, what still needed human checking.]
+The constraints (no fitting, no test-set use, fixed sizes) kept the chronological split reproducible and leak-free. The drift result and its interpretation (macro columns act as time proxies) were checked against the printed numbers, and the assumption that row order equals time order stays unverified.
 
-**Related audit:** AI_AUDIT.md - [add the audit number if one is written for this update].
+**Related audit:** No separate audit for this update. Audit 7 covers how the shared time_split() was aligned in Adam's notebook.
 ---
 
 ## Entry 7 - Author: Chaima Garoui (Module 1 Update: Week 3 Model Comparison, Error Analysis and Business Evaluation)

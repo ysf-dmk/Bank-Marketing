@@ -190,6 +190,24 @@ bank_clean.csv
   (kept on purpose).
 - All assertions in the notebook pass.
 
+### Week 3 update: chronological split check
+
+- Added time_split() to src/data_prep.py: first 60% of rows in
+  original order = train, next 20% = validation, last 20% =
+  test (24,705 / 8,235 / 8,236). It raises an error if the
+  index is not increasing. split() and build_preprocessor()
+  are unchanged.
+- Added assertion cells (sizes, increasing index, no overlap,
+  train < validation < test by index, inline-split check) and
+  a drift diagnostics cell (train vs validation only).
+- Results: positive share 4.81% train, 11.07% validation,
+  30.83% test. 8,215 of 8,235 validation rows (99.76%) are
+  outside the train range on at least one macro column
+  (euribor3m 99.76%, the other four 63.97%).
+- Teammates used the shared time_split() for the temporal
+  baseline and the ensemble comparison.
+- PROMPT_LOG.md: Entry 6 (two verbatim prompts, review).
+
 ### Individual accountability
 
 Responsible for the design decisions, verification and
